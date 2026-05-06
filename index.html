@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Sudoku Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-panel" aria-label="3D Sudoku game">
+      <div class="top-bar">
+        <div>
+          <p class="eyebrow">3D Sudoku</p>
+          <h1>Logic in layers</h1>
+        </div>
+        <div class="stats">
+          <div>
+            <span>Mistakes</span>
+            <strong id="mistakes">0</strong>
+          </div>
+          <div>
+            <span>Filled</span>
+            <strong id="filled">0/81</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="difficulty-tabs" role="tablist" aria-label="Difficulty">
+        <button class="difficulty active" data-level="basic" role="tab" aria-selected="true">Basic</button>
+        <button class="difficulty" data-level="intermediate" role="tab" aria-selected="false">Intermediate</button>
+        <button class="difficulty" data-level="advanced" role="tab" aria-selected="false">Advanced</button>
+      </div>
+
+      <div class="scene-wrap">
+        <button class="tilt-control" id="tiltDown" aria-label="Tilt board down">-</button>
+        <div class="scene">
+          <div class="board" id="board" aria-label="Sudoku board"></div>
+        </div>
+        <button class="tilt-control" id="tiltUp" aria-label="Tilt board up">+</button>
+      </div>
+
+      <div class="number-pad" aria-label="Number pad">
+        <button data-number="1">1</button>
+        <button data-number="2">2</button>
+        <button data-number="3">3</button>
+        <button data-number="4">4</button>
+        <button data-number="5">5</button>
+        <button data-number="6">6</button>
+        <button data-number="7">7</button>
+        <button data-number="8">8</button>
+        <button data-number="9">9</button>
+        <button id="erase">Erase</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="level-card">
+        <span id="levelLabel">Basic</span>
+        <h2 id="levelTitle">Warm start</h2>
+        <p id="levelDescription">More clues are visible, so the 3D board is easier to read while you settle in.</p>
+      </div>
+      <div class="actions">
+        <button id="checkBoard">Check</button>
+        <button id="newPuzzle">New puzzle</button>
+      </div>
+      <p class="message" id="message">Pick a cell, then choose a number.</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
